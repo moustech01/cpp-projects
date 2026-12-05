@@ -176,17 +176,17 @@ int main() {
   // Leggi una riga carattere per carattere. Stampa di seguito, senza spazi: le
   // minuscole convertite in maiuscole e le cifre "specchiate"
 
-  char carattere;
-  while (cin.get(carattere) && carattere != '\n') {
-    if (carattere >= 'a' && carattere <= 'z') {
-      carattere = carattere - 32;
-      cout << carattere;
-    };
-    if (carattere >= '0' && carattere <= '9') {
-      carattere = '9' - (carattere - '0');
-      cout << carattere;
+  /*   char carattere;
+    while (cin.get(carattere) && carattere != '\n') {
+      if (carattere >= 'a' && carattere <= 'z') {
+        carattere = carattere - 32;
+        cout << carattere;
+      };
+      if (carattere >= '0' && carattere <= '9') {
+        carattere = '9' - (carattere - '0');
+        cout << carattere;
+      }
     }
-  }
-cout<<endl;
+  cout<<endl; */
   return 0;
 }
