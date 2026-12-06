@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string>
 using namespace std;
+#include <climits>
 int main() {
 
   // esercizio 1: Leggi n e stampa i numeri da 1 a n su una riga, poi da n a 1
@@ -188,5 +189,137 @@ int main() {
       }
     }
   cout<<endl; */
+  // prevedi gli output
+  /* int i;
+    for (i = 0; i < 5; i++);
+    cout << i << endl;                          // 5
+
+    int s = 0;
+    for (int k = 1; k <= 10; k += 3) s += k;
+    cout << s << endl;                          // 22
+
+    int n = 10, c = 0;
+    while (n > 1) { n /= 2; c++; }
+    cout << c << " " << n << endl;              // 3 1
+
+    int x = 0;
+    do { x++; } while (x < 0);
+    cout << x << endl;                          // 1
+
+    int t = 0;
+    for (int a = 0; a < 3; a++)
+        for (int b = a; b < 3; b++)
+            t++;
+    cout << t << endl;                          // 6
+
+    for (int j = 0; j < 10; j++) {
+        if (j % 3 == 0) continue;
+        if (j == 7) break;
+        cout << j << " ";
+    }
+    cout << endl;                               // 1 2 4 5
+
+    int p = 1;
+    for (int k = 0; k < 4; k++) p *= 2;
+    cout << p << endl;                          // 16
+
+    int y = 5;
+    while (y-- > 0) cout << y;
+    cout << " " << y << endl;   //  43210 -1 */
+  // Il programma dovrebbe leggere interi fino a -1 e stampare media e massimo.
+  // Ha cinque problemi: trovali tutti e correggilo.
+  /*  int x, somma, conta = 0, max = 0; // 1) somma non inizializzate 2)
+   l'assegnazione di max a 0  se l'utente inserisce che numeri negativi max
+   rimarrà zero che non inserito cin >> x; // 3) x viene letta un'unica volta
+   while (x != -1) { // 4) loop infinito perché non c'è modo di aggiornare x
+     somma += x;
+     conta++;
+     if (x > max)
+       max = x;
+   }
+   double media = somma / conta; // 5) calcolare la media con la divisione fra
+   due int cout << "Media: " << media << endl; cout << "Max: " << max << endl;
+ */
+
+  // Correzione
+  /*   int x, somma = 0, conta = 0, max = INT_MIN;
+
+    while (cin >> x && x != -1) {
+      somma += x;
+      conta++;
+      if (x > max)
+        max = x;
+    }
+    if (conta != 0) {
+      double media = (double)somma / conta;
+      cout << "Media: " << media << endl;
+      cout << "Max: " << max << endl;
+    } */
+
+  // Leggi n e stampa tutti i numeri primi minori o uguali a n, poi quanti sono.
+  // Un numero è primo se è maggiore di 1 e divisibile solo per 1 e per sé
+  // stesso.
+  /*  int n;
+   int contatore = 0;
+   cin >> n;
+   for (int i = 2; i <= n; i++) {
+     bool is_prime_number = true;
+
+     for (int j = 2; j * j <= i; j++) {
+       if (i % j == 0) {
+         is_prime_number = false;
+         break;
+       }
+     }
+     if (is_prime_number) {
+       cout << i << " ";
+       contatore++;
+     }
+   }
+   cout << endl;
+   cout << contatore << endl; */
+
+  /* // Leggi interi fino a -1. Stampa la lunghezza del tratto consecutivo
+  // strettamente crescente più lungo. È la versione con cicli del lode 2026 sui
+  // segmenti crescenti.
+  int intero, contatore = 0, max = 0;
+  int var_attuale = INT_MIN;
+  while (cin >> intero && intero != -1) {
+    int var_precedente = var_attuale;
+    var_attuale = intero;
+
+    if (var_attuale > var_precedente) {
+      contatore++;
+      if (contatore > max) {
+        max = contatore;
+      }
+    } else
+      contatore = 1;
+  }
+
+  cout << max << endl;
+
+  // versione claude
+  int valore, precedente;
+  int contatore = 0, lunghezza_max = 0;
+
+  if (cin >> valore && valore != -1) {
+    precedente = valore; // il primo valore è già un tratto di lunghezza 1
+    contatore = 1;
+    lunghezza_max = 1;
+
+    while (cin >> valore && valore != -1) {
+      if (valore > precedente) {
+        contatore++;
+        if (contatore > lunghezza_max)
+          lunghezza_max = contatore;
+      } else {
+        contatore = 1;
+      }
+      precedente = valore; // il valore appena letto diventa il precedente
+    }
+  }
+  cout << lunghezza_max << endl; */
+
   return 0;
 }
