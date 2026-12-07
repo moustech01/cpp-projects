@@ -10,7 +10,31 @@ void ordina3(int &a, int &b, int &c);
 bool divisione(int a, int b, int &q, int &r);
 void aggiorna(int x, int &conta, int &somma, int &max, int &min);
 char valuta(char, char, char, bool &);
-void smista(int &, int,int [] , int, int, int [], int, int);
+void smista(int, int, int[], int, int &, int[], int, int &);
+int f(int x) {
+  x = x + 10;
+  return x;
+}
+void g(int &x) { x = x * 2; }
+void h(int x, int &y) {
+  x++;
+  y++;
+}
+int k(int &x) {
+  x += 1;
+  return x * 10;
+}
+int primoNeg(int a, int b, int c) {
+  if (a < 0)
+    return a;
+  if (b < 0)
+    return b;
+  if (c < 0)
+    return c;
+  return 0;
+}
+void contaCaratteri(char c, int &minuscole, int &cifre);
+int massimo(int a, int b);
 int main() {
   // Scrivi e prova: • int potenza(int base, int esp) con esp >= 0 (potenza(2,
   // 10) = 1024,
@@ -93,22 +117,84 @@ int main() {
   // in dest1 se la posizione è pari e il valore multiplo di 3, altrimenti in
   // dest2 (variante 3 dell'Es. 2). Se l'array di destinazione è pieno,
   // l'elemento va ignorato.
-  const int MAX = 10;
+  /*   const int MAX = 10;
     int d1[MAX], d2[MAX];
     int d1_s = 0, d2_s = 0;
     int i = 0, v;
     cin >> v;
     while (v != -1) {
-        smista(i, v, d1, MAX, d1_s, d2, MAX, d2_s);
-        i++;
-        cin >> v;
+      smista(i, v, d1, MAX, d1_s, d2, MAX, d2_s);
+      i++;
+      cin >> v;
     }
     cout << "D1 = ";
-    for (int k = 0; k < d1_s; k++) cout << d1[k] << " ";
+    for (int k = 0; k < d1_s; k++)
+      cout << d1[k] << " ";
     cout << endl << "D2 = ";
-    for (int k = 0; k < d2_s; k++) cout << d2[k] << " ";
-    cout << endl;
+    for (int k = 0; k < d2_s; k++)
+      cout << d2[k] << " ";
+    cout << endl; */
+
+  /* int a = 1;
+    int b = f(a);
+    cout << a << " " << b << endl;            // 1 11
+    g(a);
+    cout << a << endl;                        // 2
+    int c = 5, d = 5;
+    h(c, d);
+    cout << c << " " << d << endl;            //  5 6
+    int e = 3;
+    int r = k(e);
+    cout << r << " " << e << endl;            // 40 4
+    int x = 7;
+    {
+        int x = 100;
+        g(x);
+        cout << x << " ";
+    }
+    cout << x << endl;                        // 200 7
+    int y = 2;
+    g(y); g(y); g(y);
+    cout << y << endl;                        // 16
+    cout << f(f(1)) << endl;                  // 21
+    cout << primoNeg(3, -2, -5) << endl;      // -2 */
+  /* int minuscole = 0, cifre = 0;
+  char c = cin.get();
+  while (c != '\n') {
+    contaCaratteri(c, minuscole, cifre);
+    c = cin.get();
+  }
+  cout << minuscole << " " << cifre << endl;
+  cout << "Max: " << massimo(minuscole, cifre) << endl; */
   return 0;
+}
+void contaCaratteri(char c, int & minuscole, int &cifre) {
+  if (c >= 'a' && c <= 'z')
+    minuscole++;
+  if (c >= '0' && c <= '9')
+    cifre++;
+}
+
+int massimo(int a, int b) {
+  if (a > b)
+    return a;
+  else
+    return b;
+  ;
+}
+void smista(int i, int v, int d1[], int max_d1, int &d1_s, int d2[], int max_d2,
+            int &d2_s) {
+  if (i % 2 == 0 && v % 3 == 0) {
+    if (d1_s < max_d1) {
+      d1[d1_s] = v;
+      d1_s++;
+    }
+  } else {
+    if (d2_s < max_d2) {
+      d2[d2_s] = v;
+      d2_s++;
+    }
+  }
 }
 char valuta(char op, char a, char b, bool &corretta) {
 
@@ -187,7 +273,7 @@ bool primo(int n) {
     }
   }
   return true;
-};
+}
 int mcd(int a, int b) {
   while (b != 0) {
     int temp = a;
