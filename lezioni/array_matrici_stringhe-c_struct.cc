@@ -1,4 +1,5 @@
 #include <cstddef>
+#include <cstdlib>
 #include <iostream>
 using namespace std;
 void ordina(int a[], int n);
@@ -38,6 +39,34 @@ char toMinuscola(char c);
 bool isMaiuscola(char c);
 bool isMinuscola(char);
 bool is_letter(char);
+struct Studente {
+  char nome[31];
+  int voti[5];
+  int nvoti;
+};
+struct P {
+  int x;
+  int y;
+};
+const int MAX = 5;
+
+int lunghezza(char s[]) {
+  int n = 0;
+  while (s[n] != '\0')
+    n++;
+  return n;
+}
+
+void copiaMaiuscolo(char dest[], char src[]) {
+  /* for (int i = 0; i < lunghezza(src); i++)
+    dest[i] = src[i] - 'a' + 'A'; // manca il terminatore */
+  int i = 0;
+  while (i < lunghezza(src)) {
+    dest[i] = src[i] - 'a' + 'A';
+    i++;
+  }
+  dest[i] = '\0';
+}
 int main() {
   /*   int a[10] = {7, 3, 9, 3, 1};
     int n = 5;
@@ -234,30 +263,120 @@ int main() {
   // nvoti; };. Leggi n (al massimo 10) e poi, per ogni studente, il nome, il
   // numero di voti e i voti. Stampa la media di ognuno e il nome dello studente
   // con la media più alta.
-  struct Studente {
-    char nome[31];
-    int voti[5];
-    int nvoti;
-  };
-  Studente studenti[10];
-  int i = 0;
-  while (i < 10) {
-    Studente studente;
-    char nome[31];
-    cout << "Inserisci nome: ";
-    cin.getline(nome, 31, '\n');
-    copia(studente.nome, nome);
-    cout << "Inserisci numero dei voti: ";
-    int nvoti;
-    cin >> nvoti;
-    for (int i = 0; i < nvoti; i++) {
-      int voto;
-      cout << "Inserisci voto " << i;
-      cin >> voto;
+
+  /* Studente studenti[10];
+  int n;
+  cout << "Metti il numero di studenti che vuoi inserire al massimo 10: ";
+  cin >> n;
+  if (n >= 1 && n <= 10) {
+    int indice = 0;
+    while (indice < n) {
+      Studente studente;
+      cout << "Inserisci nome, numero di voti e voti dello studente: ";
+      cin >> studente.nome >> studente.nvoti;
+      if (studente.nvoti >= 1 && studente.nvoti <= 5) {
+        for (int j = 0; j < studente.nvoti; j++) {
+          cin >> studente.voti[j];
+        }
+        studenti[indice] = studente;
+        indice++;
+      } else {
+        cerr << "Il numero di voti deve essere fra 1 e 5 compresi" << endl;
+        return 1;
+      }
     }
+    double max_media;
+    int migliore = 0;
+    for (int i = 0; i < indice; i++) {
+      int somma = 0;
+      for (int j = 0; j < studenti[i].nvoti; j++) {
+        somma += studenti[i].voti[j];
+      }
+      double media = somma / (double)studenti[i].nvoti;
+      if (i == 0)
+        max_media = media;
+      if (media > max_media) {
+        max_media = media;
+        migliore = i;
+      };
+      cout << "Media: " << media << endl;
+    }
+    cout << "Studente con media più alta: " << studenti[migliore].nome << endl;
+  } else {
+    cerr << "Numero di studenti incorretto";
+  } */
+  // Parole al contrario (Es. 1 del 2021, da tastiera). Leggi parole con while
+  // (cin >> buffer) fino alla fine dell'input (al massimo 10000 parole da 100
+  // caratteri). Conserva solo quelle di lunghezza dispari e stampale in ordine
+  // inverso, separate da uno spazio. Solo <iostream>. Prova con ./a.out <
+  // input_A, dove input_A contiene il testo d'esame:
+  /*  char parole[10000][101];
+   char parola[101];
+   int conta = 0;
+   while (conta < 10000 && cin >> parola) {
+     int len = lunghezza(parola);
+     if (len % 2 != 0) {
+       for (int i = 0; i < len; i++) {
+         parole[conta][i] = parola[i];
+       }
+       parole[conta][len] = '\0';
+       conta++;
+     }
+   }
+   for (int i = conta - 1; i >= 0; i--) {
+     int col = 0;
+     while (parole[i][col] != '\0') {
+       cout << parole[i][col];
+       col++;
+     }
+     if (i != 0)
+       cout << " ";
+   }
+   cout << endl; */
+
+  /* // prevedi l'output
+  int a[5] = {10, 20, 30};
+    cout << a[3] + a[4] << endl;                          // 0
+    int b[] = {1, 2, 3, 4};
+    cout << sizeof(b) / sizeof(b[0]) << endl;             // 4
+    char s[10] = "ciao";
+    cout << s << " " << s[1] << " " << (int)s[4] << endl;   // ciao i il codice
+  0 s[2] = '\0'; cout << s << endl;                                    // ci
+    char t[] = "abc";
+    cout << sizeof(t) << endl;                            // 4
+    int m[2][3] = {{1, 2, 3}, {4, 5, 6}};
+    cout << m[1][2] - m[0][1] << endl;                    // 4
+    int c[4] = {5, 6, 7, 8};
+    for (int i = 0, j = 3; i < j; i++, j--) { int x = c[i]; c[i] = c[j]; c[j] =
+  x; } cout << c[0] << c[1] << c[2] << c[3] << endl;         // 8765 int k = 0,
+  d[5] = {0}; d[k++] = 7; d[k++] = 9; cout << k << " " << d[0] << d[1] << d[2]
+  << endl;     // 2 790 P p1 = {1, 2}, p2 = p1; p2.x = 10; cout << p1.x << " "
+  << p2.x << endl;                  // 1 10 char w[] = "Zeta", v[] = "alfa";
+    cout << (w[0] < v[0]) << endl;   */                      // 1
+  //  Il programma legge interi fino a -1, li stampa al contrario, poi legge una
+  //  parola minuscola e la stampa in maiuscolo. Ha quattro errori: trovali e
+  //  correggili.
+  int v[MAX];
+  int n = 0, x;
+  while (n < MAX && cin >> x && x != -1) {
+    // v[n] = x; si deve controllare che n sia inferiore a MAX prima di
+    // assegnare
+    v[n] = x;
+    // manca l'incremento di n
+    n++;
   }
+  for (int i = n - 1; i >= 0; i--) // i = n va in index out of bound
+    cout << v[i] << " ";
+  cout << endl;
+  char parola[5];
+  cin >> parola;
+  char grande[5]; 
+  copiaMaiuscolo(grande, parola);
+  cout << grande << endl;
+
   return 0;
 }
+
 bool is_letter(char c) {
   return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
 }
